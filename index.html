@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jaguar EAs – Premium Forex Expert Advisers</title>
+    <!-- Google Fonts + Tailwind + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0B0F1A; }
+        .card-hover {
+            transition: all 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+        .gradient-gold {
+            background: linear-gradient(135deg, #F5B041, #D4AF37);
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #F5B041, #D4AF37);
+            transition: all 0.2s;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.05);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        .category-tab-active {
+            background: #F5B041;
+            color: #0B0F1A;
+            font-weight: 600;
+        }
+        .category-tab {
+            transition: all 0.2s;
+        }
+        .testimonial-card {
+            background: rgba(20, 28, 40, 0.7);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(245, 176, 65, 0.2);
+        }
+        .footer-link {
+            transition: color 0.2s;
+        }
+        .footer-link:hover {
+            color: #F5B041;
+        }
+        input::placeholder {
+            color: #9ca3af;
+        }
+        .star-rating i {
+            color: #F5B041;
+            margin-right: 2px;
+        }
+        .badge-risk {
+            background: #1e293b;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- NAVIGATION / HEADER -->
+    <nav class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex flex-wrap justify-between items-center border-b border-gray-800">
+        <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-full gradient-gold flex items-center justify-center shadow-lg">
+                <i class="fas fa-chart-line text-black text-sm"></i>
+            </div>
+            <span class="text-2xl font-bold tracking-tight"><span class="text-white">Jaguar</span> <span class="text-amber-400">EAs</span></span>
+            <span class="text-xs text-gray-400 ml-2 hidden sm:inline-block">Trading Forex</span>
+        </div>
+        <div class="flex gap-6 text-sm font-medium mt-3 sm:mt-0">
+            <a href="#" class="hover:text-amber-400 transition">All EAs</a>
+            <a href="#" class="hover:text-amber-400 transition">Forex</a>
+            <a href="#" class="hover:text-amber-400 transition">Indices</a>
+            <a href="#" class="hover:text-amber-400 transition">Commodities</a>
+            <a href="#" class="hover:text-amber-400 transition">Crypto</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION with search -->
+    <section class="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+            <span class="text-white">Premium Expert Advisers</span><br>
+            <span class="text-amber-400">for Trading Forex</span>
+        </h1>
+        <p class="text-gray-300 text-lg mt-4 max-w-2xl mx-auto">Automate your trading with our professionally designed EAs. Backtested strategies, proven results, and 24/7 trading support.</p>
+        
+        <!-- search bar -->
+        <div class="mt-10 flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+            <div class="relative flex-grow">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="searchInput" placeholder="Search for expert advisers (e.g., Gold Scalper, EURUSD)..." class="w-full bg-gray-900/70 border border-gray-700 rounded-full py-3 pl-11 pr-4 text-white focus:border-amber-500 focus:outline-none transition">
+            </div>
+            <button id="searchBtn" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-semibold px-8 py-3 rounded-full transition shadow-lg">Search</button>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 mt-8 text-sm text-gray-400">
+            <span class="flex items-center gap-1"><i class="fas fa-check-circle text-amber-500 text-xs"></i> Trusted by 2,000+ Traders Worldwide</span>
+            <span class="flex items-center gap-1"><i class="fas fa-chart-line text-amber-500 text-xs"></i> 10+ Years Backtested</span>
+        </div>
+    </section>
+
+    <!-- Category Tabs (All EAs / Forex / Indices / Commodities / Crypto) -->
+    <div class="max-w-6xl mx-auto px-5 md:px-8 mt-6">
+        <div class="flex flex-wrap justify-center gap-2 border-b border-gray-800 pb-3">
+            <button data-cat="all" class="category-filter px-5 py-2 rounded-full text-sm font-medium bg-gray-800/50 text-gray-300 hover:bg-amber-500/20 transition-all category-active-tab">All EAs</button>
+            <button data-cat="forex" class="category-filter px-5 py-2 rounded-full text-sm font-medium bg-gray-800/50 text-gray-300 hover:bg-amber-500/20 transition-all">Forex</button>
+            <button data-cat="indices" class="category-filter px-5 py-2 rounded-full text-sm font-medium bg-gray-800/50 text-gray-300 hover:bg-amber-500/20 transition-all">Indices</button>
+            <button data-cat="commodities" class="category-filter px-5 py-2 rounded-full text-sm font-medium bg-gray-800/50 text-gray-300 hover:bg-amber-500/20 transition-all">Commodities</button>
+            <button data-cat="crypto" class="category-filter px-5 py-2 rounded-full text-sm font-medium bg-gray-800/50 text-gray-300 hover:bg-amber-500/20 transition-all">Crypto</button>
+        </div>
+    </div>
+
+    <!-- Featured EAs section + dynamic product grid -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+        <div class="flex justify-between items-center flex-wrap mb-8">
+            <div>
+                <h2 class="text-3xl font-bold">Featured <span class="text-amber-400">EAs</span></h2>
+                <p class="text-gray-400 mt-1">Top rated & most profitable strategies</p>
+            </div>
+            <a href="#" class="text-amber-400 hover:underline flex items-center gap-1">Browse All EAs <i class="fas fa-arrow-right text-xs"></i></a>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- product cards will be injected via JS, but we also keep static fallback -->
+        </div>
+    </section>
+
+    <!-- Why Choose Jaguar EAs -->
+    <section class="bg-gradient-to-b from-[#0F1420] to-[#0B0F1A] py-16">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold">Why Choose <span class="text-amber-400">Jaguar EAs</span></h2>
+                <p class="text-gray-400 mt-3 max-w-2xl mx-auto">We combine cutting-edge technology with battle-tested trading strategies to deliver exceptional results.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <div class="bg-gray-800/30 p-6 rounded-2xl border border-gray-700 text-center">
+                    <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-chart-simple text-black text-xl"></i></div>
+                    <h3 class="text-xl font-semibold">Proven Strategies</h3>
+                    <p class="text-gray-400 text-sm mt-2">Backtested over 10+ years of market data with consistent profits.</p>
+                </div>
+                <div class="bg-gray-800/30 p-6 rounded-2xl border border-gray-700 text-center">
+                    <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-robot text-black text-xl"></i></div>
+                    <h3 class="text-xl font-semibold">Automated Trading</h3>
+                    <p class="text-gray-400 text-sm mt-2">Set it and forget it. The EA handles all trading decisions 24/7.</p>
+                </div>
+                <div class="bg-gray-800/30 p-6 rounded-2xl border border-gray-700 text-center">
+                    <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-shield-alt text-black text-xl"></i></div>
+                    <h3 class="text-xl font-semibold">Risk Management</h3>
+                    <p class="text-gray-400 text-sm mt-2">Built-in drawdown protection and smart position sizing algorithms.</p>
+                </div>
+                <div class="bg-gray-800/30 p-6 rounded-2xl border border-gray-700 text-center">
+                    <div class="w-14 h-14 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-headset text-black text-xl"></i></div>
+                    <h3 class="text-xl font-semibold">Expert Support</h3>
+                    <p class="text-gray-400 text-sm mt-2">Get help from professional traders with years of experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+        <h2 class="text-3xl font-bold text-center mb-3">What Traders <span class="text-amber-400">Say</span></h2>
+        <p class="text-center text-gray-400 mb-12">Join thousands of successful traders using Jaguar EAs.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="testimonial-card rounded-2xl p-6">
+                <div class="flex gap-1 star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-gray-200 text-sm">"The Jaguar Gold Scalper has been consistently profitable for 6 months now. The risk management is top-notch."</p>
+                <div class="mt-4 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center"><span class="font-bold text-black">MC</span></div>
+                    <div><p class="font-semibold">Michael Chen</p><p class="text-xs text-gray-400">Professional Trader</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card rounded-2xl p-6">
+                <div class="flex gap-1 star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-gray-200 text-sm">"Finally an EA that lives up to its claims. Easy setup and amazing support team."</p>
+                <div class="mt-4 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center"><span class="font-bold text-black">SW</span></div>
+                    <div><p class="font-semibold">Sarah Williams</p><p class="text-xs text-gray-400">Forex Investor</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card rounded-2xl p-6">
+                <div class="flex gap-1 star-rating mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-gray-200 text-sm">"Switched from manual trading to Jaguar EAs. My stress levels dropped and profits went up!"</p>
+                <div class="mt-4 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center"><span class="font-bold text-black">DR</span></div>
+                    <div><p class="font-semibold">David Rodriguez</p><p class="text-xs text-gray-400">Full-time Trader</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="max-w-6xl mx-auto px-5 md:px-8 py-16">
+        <div class="gradient-gold rounded-3xl p-8 md:p-12 text-center text-gray-900">
+            <h2 class="text-3xl md:text-4xl font-bold">Ready to Start Trading?</h2>
+            <p class="text-lg mt-2 opacity-90">Join the elite group of traders who have automated their success. Browse our collection of premium Expert Advisers today.</p>
+            <button class="mt-6 bg-black text-white hover:bg-gray-900 px-8 py-3 rounded-full font-semibold transition shadow-xl">Get Started Now →</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#070B12] border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-7 h-7 rounded-full gradient-gold flex items-center justify-center"><i class="fas fa-chart-line text-black text-xs"></i></div>
+                        <span class="font-bold text-lg">Jaguar EAs</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Premium Forex Expert Advisers for serious traders.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="footer-link">All EAs</a></li>
+                        <li><a href="#" class="footer-link">Forex EAs</a></li>
+                        <li><a href="#" class="footer-link">Indices EAs</a></li>
+                        <li><a href="#" class="footer-link">Commodities EAs</a></li>
+                        <li><a href="#" class="footer-link">Crypto EAs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Contact</h4>
+                    <p class="text-sm text-gray-400 flex items-center gap-2"><i class="fas fa-envelope text-amber-400"></i> support@jaguareas.com</p>
+                    <div class="flex gap-3 mt-4">
+                        <i class="fab fa-cc-visa text-2xl text-gray-500"></i>
+                        <i class="fab fa-cc-mastercard text-2xl text-gray-500"></i>
+                        <i class="fab fa-bitcoin text-2xl text-gray-500"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3">Secure Payments</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>© 2026 Jaguar EAs. All rights reserved.</p>
+                <div class="flex gap-4 mt-3 md:mt-0">
+                    <span><i class="fas fa-shield-alt"></i> Secure</span>
+                    <span><i class="fas fa-truck-fast"></i> Fast Delivery</span>
+                    <span><i class="fas fa-headset"></i> 24/7 Support</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data (matches screenshots: Gold Scalper, EURUSD Navigator, Index Master EA + crypto & others)
+        const products = [
+            { id: 1, name: "Jaguar Gold Scalper Pro", category: "commodities", desc: "Advanced gold scalping EA with precision entry points", risk: "Scalping", riskLevel: "Medium Risk", price: "$299.00", timeframe: "M5", icon: "fa-gem" },
+            { id: 2, name: "EURUSD Navigator", category: "forex", desc: "Reliable EUR/USD trend-following Expert Adviser", risk: "Trend", riskLevel: "Low Risk", price: "$199.00", timeframe: "H1", icon: "fa-dollar-sign" },
+            { id: 3, name: "Index Master EA", category: "indices", desc: "Premium Expert Adviser for major world indices", risk: "Grid", riskLevel: "Medium Risk", price: "$249.00", timeframe: "H4", icon: "fa-chart-line" },
+            { id: 4, name: "Crypto Pulse AI", category: "crypto", desc: "Advanced neural network for BTC/ETH momentum", risk: "AI Scalping", riskLevel: "High Risk", price: "$349.00", timeframe: "30m", icon: "fa-bitcoin" },
+            { id: 5, name: "Silver Storm EA", category: "commodities", desc: "Volatility-optimized silver breakout system", risk: "Breakout", riskLevel: "Medium Risk", price: "$279.00", timeframe: "15m", icon: "fa-chart-simple" },
+            { id: 6, name: "Nasdaq Hunter", category: "indices", desc: "Targets NAS100 intraday moves with smart entry", risk: "Momentum", riskLevel: "Medium Risk", price: "$229.00", timeframe: "1H", icon: "fa-building" }
+        ];
+
+        function renderProducts(filterCat = "all") {
+            const grid = document.getElementById("productsGrid");
+            if (!grid) return;
+            let filtered = products;
+            if (filterCat !== "all") {
+                filtered = products.filter(p => p.category === filterCat);
+            }
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No Expert Advisers found in this category.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5 card-hover transition-all">
+                    <div class="flex justify-between items-start">
+                        <div class="bg-amber-500/10 p-2 rounded-xl"><i class="fas ${p.icon} text-amber-400 text-xl"></i></div>
+                        <span class="badge-risk text-amber-300 border border-amber-500/30">${p.risk}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mt-3">${p.name}</h3>
+                    <p class="text-gray-400 text-sm mt-1">${p.desc}</p>
+                    <div class="flex flex-wrap gap-2 mt-3 text-xs">
+                        <span class="bg-gray-800 px-2 py-1 rounded-md">⏱️ ${p.timeframe}</span>
+                        <span class="bg-gray-800 px-2 py-1 rounded-md">⚡ ${p.riskLevel}</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-4 pt-3 border-t border-gray-800">
+                        <span class="text-amber-400 font-bold text-xl">${p.price}</span>
+                        <button class="text-sm bg-amber-500 hover:bg-amber-600 text-black font-medium px-4 py-1.5 rounded-full transition">Purchase</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // category filter active style
+        let activeCategory = "all";
+        function setActiveTab(cat) {
+            document.querySelectorAll(".category-filter").forEach(btn => {
+                if (btn.getAttribute("data-cat") === cat) {
+                    btn.classList.add("bg-amber-500", "text-black");
+                    btn.classList.remove("bg-gray-800/50", "text-gray-300");
+                } else {
+                    btn.classList.remove("bg-amber-500", "text-black");
+                    btn.classList.add("bg-gray-800/50", "text-gray-300");
+                }
+            });
+        }
+
+        // search functionality
+        function handleSearch() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const grid = document.getElementById("productsGrid");
+            if (!query) {
+                renderProducts(activeCategory);
+                return;
+            }
+            let filtered = products.filter(p => p.category === activeCategory || activeCategory === "all");
+            filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No Expert Advisers match "${query}".</div>`;
+            } else {
+                grid.innerHTML = filtered.map(p => `
+                    <div class="bg-gray-900/60 border border-gray-800 rounded-2xl p-5">
+                        <div class="flex justify-between"><div class="bg-amber-500/10 p-2 rounded-xl"><i class="fas ${p.icon} text-amber-400 text-xl"></i></div><span class="badge-risk">${p.risk}</span></div>
+                        <h3 class="text-xl font-bold mt-3">${p.name}</h3>
+                        <p class="text-gray-400 text-sm">${p.desc}</p>
+                        <div class="flex gap-2 mt-2 text-xs"><span class="bg-gray-800 px-2 py-1 rounded-md">${p.timeframe}</span><span class="bg-gray-800 px-2 py-1 rounded-md">${p.riskLevel}</span></div>
+                        <div class="flex justify-between mt-4 pt-2 border-t border-gray-800"><span class="text-amber-400 font-bold">${p.price}</span><button class="bg-amber-500 text-black px-4 py-1 rounded-full text-sm">Buy</button></div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // event listeners
+        document.querySelectorAll(".category-filter").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const cat = btn.getAttribute("data-cat");
+                activeCategory = cat;
+                setActiveTab(cat);
+                renderProducts(cat);
+                // clear search input to avoid confusion
+                document.getElementById("searchInput").value = "";
+            });
+        });
+
+        document.getElementById("searchBtn")?.addEventListener("click", () => {
+            if (activeCategory !== "all") {
+                // if a category is active, we search only within that category? better reset filter to all temporarily for search
+                // but UX: keep active category, we'll just filter within active category
+                handleSearch();
+            } else {
+                handleSearch();
+            }
+        });
+        document.getElementById("searchInput")?.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") handleSearch();
+        });
+
+        // initial render
+        renderProducts("all");
+        setActiveTab("all");
+    </script>
+</body>
+</html>
